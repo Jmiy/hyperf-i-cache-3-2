@@ -9,6 +9,7 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
 use Illuminate\Cache\Contracts\Store;
@@ -22,14 +23,12 @@ class TaggedCache extends Repository
     /**
      * The tag set instance.
      *
-     * @var \Illuminate\Cache\TagSet
+     * @var TagSet
      */
     protected $tags;
 
     /**
      * Create a new tagged cache instance.
-     *
-     * @param \Illuminate\Cache\TagSet $tags
      */
     public function __construct(Store $store, TagSet $tags)
     {
@@ -101,16 +100,13 @@ class TaggedCache extends Repository
     /**
      * Get the tag set instance.
      *
-     * @return \Illuminate\Cache\TagSet
+     * @return TagSet
      */
     public function getTags()
     {
         return $this->tags;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function itemKey($key)
     {
         return $this->taggedItemKey($key);

@@ -9,10 +9,12 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
-use Hyperf\Support\Traits\InteractsWithTime;
 use Closure;
+use Hyperf\Support\Traits\InteractsWithTime;
+use Illuminate\Cache\Contracts\Repository;
 use Illuminate\Cache\Contracts\Repository as Cache;
 
 class RateLimiter
@@ -22,7 +24,7 @@ class RateLimiter
     /**
      * The cache store implementation.
      *
-     * @var \Illuminate\Cache\Contracts\Repository
+     * @var Repository
      */
     protected $cache;
 
@@ -56,7 +58,7 @@ class RateLimiter
     /**
      * Get the given named rate limiter.
      *
-     * @return \Closure
+     * @return Closure
      */
     public function limiter(string $name)
     {

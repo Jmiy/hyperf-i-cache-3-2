@@ -9,8 +9,10 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
+use Illuminate\Cache\Contracts\Lock;
 use Illuminate\Cache\Contracts\LockProvider;
 
 class NullStore extends TaggableStore implements LockProvider
@@ -82,7 +84,7 @@ class NullStore extends TaggableStore implements LockProvider
      * @param string $name
      * @param int $seconds
      * @param null|string $owner
-     * @return \Illuminate\Cache\Contracts\Lock
+     * @return Lock
      */
     public function lock($name, $seconds = 0, $owner = null)
     {
@@ -94,7 +96,7 @@ class NullStore extends TaggableStore implements LockProvider
      *
      * @param string $name
      * @param string $owner
-     * @return \Illuminate\Cache\Contracts\Lock
+     * @return Lock
      */
     public function restoreLock($name, $owner)
     {

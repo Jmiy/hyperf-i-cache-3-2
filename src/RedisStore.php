@@ -9,9 +9,12 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
 use Hyperf\Redis\RedisFactory;
+use Hyperf\Redis\RedisProxy;
+use Illuminate\Cache\Contracts\Lock;
 use Illuminate\Cache\Contracts\LockProvider;
 
 class RedisStore extends TaggableStore implements LockProvider
@@ -195,7 +198,7 @@ class RedisStore extends TaggableStore implements LockProvider
      * @param string $name
      * @param int $seconds
      * @param null|string $owner
-     * @return \Illuminate\Cache\Contracts\Lock
+     * @return Lock
      */
     public function lock($name, $seconds = 0, $owner = null)
     {
@@ -207,7 +210,7 @@ class RedisStore extends TaggableStore implements LockProvider
      *
      * @param string $name
      * @param string $owner
-     * @return \Illuminate\Cache\Contracts\Lock
+     * @return Lock
      */
     public function restoreLock($name, $owner)
     {
@@ -241,7 +244,7 @@ class RedisStore extends TaggableStore implements LockProvider
      * Begin executing a new tags operation.
      *
      * @param array|mixed $names
-     * @return \Illuminate\Cache\RedisTaggedCache
+     * @return RedisTaggedCache
      */
     public function tags($names)
     {
@@ -254,7 +257,7 @@ class RedisStore extends TaggableStore implements LockProvider
     /**
      * Get the Redis connection instance.
      *
-     * @return \Hyperf\Redis\RedisProxy
+     * @return RedisProxy
      */
     public function connection()
     {
@@ -264,7 +267,7 @@ class RedisStore extends TaggableStore implements LockProvider
     /**
      * Get the Redis connection instance that should be used to manage locks.
      *
-     * @return \Hyperf\Redis\RedisProxy
+     * @return RedisProxy
      */
     public function lockConnection()
     {

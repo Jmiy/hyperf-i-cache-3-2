@@ -9,9 +9,9 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
-use function Hyperf\Tappable\tap;
 use Closure;
 use Hyperf\Contract\ConfigInterface;
 use Hyperf\Redis\RedisFactory;
@@ -20,6 +20,8 @@ use Illuminate\Cache\Contracts\Store;
 use InvalidArgumentException;
 use Psr\Container\ContainerInterface;
 use Psr\EventDispatcher\EventDispatcherInterface as DispatcherContract;
+
+use function Hyperf\Tappable\tap;
 
 /**
  * @mixin \Illuminate\Cache\Contracts\Repository
@@ -72,7 +74,7 @@ class CacheManager implements FactoryContract
      * Get a cache store instance by name, wrapped in a repository.
      *
      * @param null|string $name
-     * @return \Illuminate\Cache\Contracts\Repository
+     * @return Contracts\Repository
      */
     public function store($name = null)
     {
@@ -85,7 +87,7 @@ class CacheManager implements FactoryContract
      * Get a cache driver instance.
      *
      * @param null|string $driver
-     * @return \Illuminate\Cache\Contracts\Repository
+     * @return Contracts\Repository
      */
     public function driver($driver = null)
     {
@@ -95,7 +97,7 @@ class CacheManager implements FactoryContract
     /**
      * Create a new cache repository with the given implementation.
      *
-     * @return \Illuminate\Cache\Repository
+     * @return Repository
      */
     public function repository(Store $store)
     {
@@ -180,7 +182,7 @@ class CacheManager implements FactoryContract
      * Attempt to get the store from the local cache.
      *
      * @param string $name
-     * @return \Illuminate\Cache\Contracts\Repository
+     * @return Contracts\Repository
      */
     protected function get($name)
     {
@@ -191,8 +193,8 @@ class CacheManager implements FactoryContract
      * Resolve the given store.
      *
      * @param string $name
-     * @throws \InvalidArgumentException
-     * @return \Illuminate\Cache\Contracts\Repository
+     * @return Contracts\Repository
+     * @throws InvalidArgumentException
      */
     protected function resolve($name)
     {
@@ -226,7 +228,7 @@ class CacheManager implements FactoryContract
     /**
      * Create an instance of the array cache driver.
      *
-     * @return \Illuminate\Cache\Repository
+     * @return Repository
      */
     protected function createArrayDriver(array $config)
     {
@@ -236,7 +238,7 @@ class CacheManager implements FactoryContract
     /**
      * Create an instance of the file cache driver.
      *
-     * @return \Illuminate\Cache\Repository
+     * @return Repository
      */
     protected function createFileDriver(array $config)
     {
@@ -250,7 +252,7 @@ class CacheManager implements FactoryContract
     /**
      * Create an instance of the Null cache driver.
      *
-     * @return \Illuminate\Cache\Repository
+     * @return Repository
      */
     protected function createNullDriver()
     {
@@ -260,7 +262,7 @@ class CacheManager implements FactoryContract
     /**
      * Create an instance of the Redis cache driver.
      *
-     * @return \Illuminate\Cache\Repository
+     * @return Repository
      */
     protected function createRedisDriver(array $config)
     {
@@ -277,8 +279,6 @@ class CacheManager implements FactoryContract
 
     /**
      * Set the event dispatcher on the given repository instance.
-     *
-     * @param \Illuminate\Cache\Repository $repository
      */
     protected function setEventDispatcher(Repository $repository)
     {

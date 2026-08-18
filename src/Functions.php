@@ -9,20 +9,22 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
+use Exception;
 use Hyperf\Context\ApplicationContext;
 use Illuminate\Cache\Exceptions\InvalidArgumentException;
 
-if (! function_exists('Illuminate\\Cache\\cache')) {
+if (! function_exists('Illuminate\Cache\cache')) {
     /**
      * Get / set the specified cache value.
      *
      * If an array is passed, we'll assume you want to put to the cache.
      *
      * @param  dynamic  key|key,default|data,expiration|null
-     * @throws \Exception
-     * @return \Illuminate\Cache\CacheManager|mixed
+     * @return CacheManager|mixed
+     * @throws Exception
      */
     function cache()
     {

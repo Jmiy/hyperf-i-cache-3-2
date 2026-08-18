@@ -9,6 +9,7 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache\Contracts;
 
 interface Factory
@@ -17,7 +18,7 @@ interface Factory
      * Get a cache store instance by name.
      *
      * @param null|string $name
-     * @return \Illuminate\Cache\Contracts\Repository
+     * @return Repository
      */
     public function store($name = null);
 }

@@ -9,21 +9,24 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
+
+use Illuminate\Cache\Contracts\Store;
 
 class CacheLock extends Lock
 {
     /**
      * The cache store implementation.
      *
-     * @var \Illuminate\Cache\Contracts\Store
+     * @var Store
      */
     protected $store;
 
     /**
      * Create a new lock instance.
      *
-     * @param \Illuminate\Cache\Contracts\Store $store
+     * @param Store $store
      * @param string $name
      * @param int $seconds
      * @param null|string $owner

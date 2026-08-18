@@ -9,6 +9,7 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
 use Illuminate\Cache\Contracts\Store;
@@ -18,7 +19,7 @@ class TagSet
     /**
      * The cache store implementation.
      *
-     * @var \Illuminate\Cache\Contracts\Store
+     * @var Store
      */
     protected $store;
 

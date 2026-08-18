@@ -9,11 +9,14 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
 use Hyperf\Support\Traits\InteractsWithTime;
-use function Hyperf\Tappable\tap;
+use Illuminate\Cache\Contracts\Lock;
 use Illuminate\Cache\Contracts\LockProvider;
+
+use function Hyperf\Tappable\tap;
 
 class ArrayStore extends TaggableStore implements LockProvider
 {
@@ -185,7 +188,7 @@ class ArrayStore extends TaggableStore implements LockProvider
      * @param string $name
      * @param int $seconds
      * @param null|string $owner
-     * @return \Illuminate\Cache\Contracts\Lock
+     * @return Lock
      */
     public function lock($name, $seconds = 0, $owner = null)
     {
@@ -197,7 +200,7 @@ class ArrayStore extends TaggableStore implements LockProvider
      *
      * @param string $name
      * @param string $owner
-     * @return \Illuminate\Cache\Contracts\Lock
+     * @return Lock
      */
     public function restoreLock($name, $owner)
     {

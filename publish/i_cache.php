@@ -9,8 +9,9 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
-use function Hyperf\Support\env;
 use Hyperf\Stringable\Str;
+
+use function Hyperf\Support\env;
 
 return [
     /*
@@ -69,5 +70,5 @@ return [
     |
     */
 
-    'prefix' => env('CACHE_PREFIX', \Hyperf\Stringable\Str::slug(env('APP_NAME', 'laravel'), '_') . '_cache'),
+    'prefix' => env('CACHE_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_') . '_cache'),
 ];

@@ -9,6 +9,7 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
 use Hyperf\Stringable\Str;
@@ -106,8 +107,8 @@ abstract class Lock implements LockContract
      *
      * @param int $seconds
      * @param null|callable $callback
-     * @throws \Illuminate\Cache\Contracts\LockTimeoutException
      * @return mixed
+     * @throws LockTimeoutException
      */
     public function block($seconds, $callback = null)
     {

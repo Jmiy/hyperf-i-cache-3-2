@@ -9,15 +9,17 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
-use Hyperf\Support\Traits\InteractsWithTime;
-use function Hyperf\Tappable\tap;
 use Exception;
+use Hyperf\Support\Traits\InteractsWithTime;
 use Hyperf\Utils\Filesystem\Filesystem;
 use Illuminate\Cache\Contracts\LockProvider;
 use Illuminate\Cache\Contracts\Store;
 use Illuminate\Cache\Exceptions\NotSupportedException;
+
+use function Hyperf\Tappable\tap;
 
 class FileStore implements Store, LockProvider
 {
@@ -28,7 +30,7 @@ class FileStore implements Store, LockProvider
     /**
      * The Illuminate Filesystem instance.
      *
-     * @var \Hyperf\Utils\Filesystem\Filesystem
+     * @var Filesystem
      */
     protected $files;
 
@@ -190,7 +192,7 @@ class FileStore implements Store, LockProvider
     /**
      * Get the Filesystem instance.
      *
-     * @return \Hyperf\Utils\Filesystem\Filesystem
+     * @return Filesystem
      */
     public function getFilesystem()
     {

@@ -9,6 +9,7 @@ declare(strict_types=1);
  * @contact  group@hyperf.io
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
+
 namespace Illuminate\Cache;
 
 use Carbon\Carbon;
@@ -18,14 +19,14 @@ class ArrayLock extends Lock
     /**
      * The parent array cache store.
      *
-     * @var \Illuminate\Cache\ArrayStore
+     * @var ArrayStore
      */
     protected $store;
 
     /**
      * Create a new lock instance.
      *
-     * @param \Illuminate\Cache\ArrayStore $store
+     * @param ArrayStore $store
      * @param string $name
      * @param int $seconds
      * @param null|string $owner
