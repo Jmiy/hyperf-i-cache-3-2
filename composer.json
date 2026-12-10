@@ -29,7 +29,7 @@
     "require": {
         "php": ">=8.0",
         "hyperf/di": "^3.2.0",
-        "nesbot/carbon": "^2.73.0",
+        "nesbot/carbon": "^2.73.0 || ^3.0",
         "psr/simple-cache": "^1.0|^2.0|^3.0"
     },
     "require-dev": {
